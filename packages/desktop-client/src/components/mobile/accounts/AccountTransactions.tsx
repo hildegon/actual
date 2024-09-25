@@ -1,11 +1,12 @@
 import React, {
+  type CSSProperties,
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { useDebounceCallback } from 'usehooks-ts';
 
@@ -24,11 +25,17 @@ import {
   useDefaultSchedulesQueryTransform,
 } from 'loot-core/client/data-hooks/schedules';
 import * as queries from 'loot-core/client/queries';
-import { pagedQuery } from 'loot-core/client/query-helpers';
+import { type PagedQuery, pagedQuery } from 'loot-core/client/query-helpers';
 import { listen, send } from 'loot-core/platform/client/fetch';
+import { type Query } from 'loot-core/shared/query';
 import { isPreviewId } from 'loot-core/shared/transactions';
+import {
+  type AccountEntity,
+  type TransactionEntity,
+} from 'loot-core/types/models';
 
 import { useDateFormat } from '../../../hooks/useDateFormat';
+import { useFailedAccounts } from '../../../hooks/useFailedAccounts';
 import { useNavigate } from '../../../hooks/useNavigate';
 import { usePreviewTransactions } from '../../../hooks/usePreviewTransactions';
 import { styles, theme } from '../../../style';
@@ -40,40 +47,67 @@ import { MobileBackButton } from '../MobileBackButton';
 import { AddTransactionButton } from '../transactions/AddTransactionButton';
 import { TransactionListWithBalances } from '../transactions/TransactionListWithBalances';
 
-export function AccountTransactions({ account, pending, failed }) {
-  const schedulesTransform = useDefaultSchedulesQueryTransform(account.id);
+export function AccountTransactions({
+  account,
+  accountId,
+  accountName,
+}: {
+  readonly account?: AccountEntity;
+  readonly accountId?: string;
+  readonly accountName: string;
+}) {
+  const schedulesTransform = useDefaultSchedulesQueryTransform(accountId);
   return (
     <Page
       header={
         <MobilePageHeader
           title={
-            <AccountName account={account} pending={pending} failed={failed} />
+            account ? (
+              <AccountHeader account={account} />
+            ) : (
+              <NameOnlyHeader accountName={accountName} />
+            )
           }
           leftContent={<MobileBackButton />}
-          rightContent={<AddTransactionButton accountId={account.id} />}
+          rightContent={<AddTransactionButton accountId={accountId} />}
         />
       }
       padding={0}
     >
       <SchedulesProvider transform={schedulesTransform}>
-        <TransactionListWithPreviews account={account} />
+        <TransactionListWithPreviews
+          account={account}
+          accountName={accountName}
+          accountId={accountId}
+        />
       </SchedulesProvider>
     </Page>
   );
 }
 
-function AccountName({ account, pending, failed }) {
+function AccountHeader({ account }: { readonly account: AccountEntity }) {
+  const failedAccounts = useFailedAccounts();
+  const syncingAccountIds = useSelector(state => state.account.accountsSyncing);
+  const pending = useMemo(
+    () => syncingAccountIds.includes(account.id),
+    [syncingAccountIds, account.id],
+  );
+  const failed = useMemo(
+    () => failedAccounts.has(account.id),
+    [failedAccounts, account.id],
+  );
+
   const dispatch = useDispatch();
 
-  const onSave = account => {
+  const onSave = (account: AccountEntity) => {
     dispatch(updateAccount(account));
   };
 
-  const onSaveNotes = async (id, notes) => {
+  const onSaveNotes = async (id: string, notes: string) => {
     await send('notes-save', { id, note: notes });
   };
 
-  const onEditNotes = id => {
+  const onEditNotes = (id: string) => {
     dispatch(
       pushModal('notes', {
         id: `account-${id}`,
@@ -108,7 +142,7 @@ function AccountName({ account, pending, failed }) {
         flexDirection: 'row',
       }}
     >
-      {account.bankId && (
+      {account.bank && (
         <div
           style={{
             margin: 'auto',
@@ -132,7 +166,7 @@ function AccountName({ account, pending, failed }) {
             fontSize: 17,
             fontWeight: 500,
             ...styles.underlinedText,
-            ...styles.lineClamp(2),
+            ...(styles.lineClamp(2) as CSSProperties),
           }}
         >
           {`${account.closed ? 'Closed: ' : ''}${account.name}`}
@@ -142,11 +176,35 @@ function AccountName({ account, pending, failed }) {
   );
 }
 
-function TransactionListWithPreviews({ account }) {
-  const [currentQuery, setCurrentQuery] = useState();
+function NameOnlyHeader({ accountName }: { readonly accountName: string }) {
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+      }}
+    >
+      <Text style={{ ...(styles.lineClamp(2) as CSSProperties) }}>
+        {accountName}
+      </Text>
+    </View>
+  );
+}
+
+function TransactionListWithPreviews({
+  account,
+  accountId,
+  accountName,
+}: {
+  readonly account?: AccountEntity;
+  readonly accountId?: string;
+  readonly accountName: string;
+}) {
+  const [currentQuery, setCurrentQuery] = useState<Query>();
   const [isSearching, setIsSearching] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [transactions, setTransactions] = useState([]);
+  const [transactions, setTransactions] = useState<
+    ReadonlyArray<TransactionEntity>
+  >([]);
   const prependTransactions = usePreviewTransactions();
   const allTransactions = useMemo(
     () =>
@@ -158,23 +216,23 @@ function TransactionListWithPreviews({ account }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const onRefresh = async () => {
-    await dispatch(syncAndDownload(account.id));
+  const onRefresh = () => {
+    dispatch(syncAndDownload(accountId));
   };
 
   const makeRootQuery = useCallback(
-    () => queries.makeTransactionsQuery(account.id).options({ splits: 'none' }),
-    [account.id],
+    () => queries.makeTransactionsQuery(accountId).options({ splits: 'none' }),
+    [accountId],
   );
 
-  const paged = useRef(null);
+  const paged = useRef<PagedQuery>();
 
-  const updateQuery = useCallback(query => {
+  const updateQuery = useCallback((query: Query) => {
     paged.current?.unsubscribe();
     setIsLoading(true);
     paged.current = pagedQuery(
       query.options({ splits: 'none' }).select('*'),
-      data => {
+      (data: ReadonlyArray<TransactionEntity>) => {
         setTransactions(data);
         setIsLoading(false);
       },
@@ -210,9 +268,9 @@ function TransactionListWithPreviews({ account }) {
     });
 
     fetchTransactions();
-    dispatch(markAccountRead(account.id));
+    dispatch(markAccountRead(accountId));
     return () => unlisten();
-  }, [account.id, dispatch, fetchTransactions]);
+  }, [accountId, dispatch, fetchTransactions]);
 
   const updateSearchQuery = useDebounceCallback(
     useCallback(
@@ -236,11 +294,11 @@ function TransactionListWithPreviews({ account }) {
     150,
   );
 
-  const onSearch = text => {
+  const onSearch = (text: string) => {
     updateSearchQuery(text);
   };
 
-  const onOpenTransaction = transaction => {
+  const onOpenTransaction = (transaction: TransactionEntity) => {
     if (!isPreviewId(transaction.id)) {
       navigate(`/transactions/${transaction.id}`);
     } else {
@@ -266,22 +324,51 @@ function TransactionListWithPreviews({ account }) {
     paged.current?.fetchNext();
   };
 
-  const balance = queries.accountBalance(account);
-  const balanceCleared = queries.accountBalanceCleared(account);
-  const balanceUncleared = queries.accountBalanceUncleared(account);
+  const balanceQueries = useMemo(
+    () => queriesFromAccountId(accountId, account),
+    [accountId, account],
+  );
 
   return (
     <TransactionListWithBalances
       isLoading={isLoading}
       transactions={allTransactions}
-      balance={balance}
-      balanceCleared={balanceCleared}
-      balanceUncleared={balanceUncleared}
+      balance={balanceQueries.balance}
+      balanceCleared={balanceQueries.cleared}
+      balanceUncleared={balanceQueries.uncleared}
       onLoadMore={onLoadMore}
-      searchPlaceholder={`Search ${account.name}`}
+      searchPlaceholder={`Search ${accountName}`}
       onSearch={onSearch}
       onOpenTransaction={onOpenTransaction}
       onRefresh={onRefresh}
     />
   );
+}
+
+function queriesFromAccountId(
+  id: string | undefined,
+  entity: AccountEntity | undefined,
+) {
+  switch (id) {
+    case 'budgeted':
+      return {
+        balance: queries.budgetedAccountBalance(),
+      };
+    case 'offbudget':
+      return {
+        balance: queries.offbudgetAccountBalance(),
+      };
+    case 'uncategorized':
+      return {
+        balance: queries.uncategorizedBalance(),
+      };
+    default:
+      return entity
+        ? {
+            balance: queries.accountBalance(entity),
+            cleared: queries.accountBalanceCleared(entity),
+            uncleared: queries.accountBalanceUncleared(entity),
+          }
+        : { balance: queries.allAccountBalance() };
+  }
 }
