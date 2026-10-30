@@ -1,0 +1,44 @@
+/* Native themes own colors, including Light and Auto/system light. */
+[data-theme='light'] .warm-palette [data-note-tag] {
+  color: var(--candidate-tag-text) !important;
+  background-color: var(--candidate-tag-surface);
+}
+@media (prefers-color-scheme: light) {
+  [data-theme='auto'] .warm-palette [data-note-tag] {
+    color: var(--candidate-tag-text) !important;
+    background-color: var(--candidate-tag-surface);
+  }
+}
+
+::selection {
+  background: var(--color-tableRowBackgroundHighlight);
+  color: var(--color-pageText);
+}
+:focus-visible {
+  outline-color: var(--color-formInputBorderSelected);
+  outline-offset: 2px;
+}
+input,
+textarea {
+  caret-color: var(--color-pageTextLink);
+}
+@media (max-width: 768px) {
+  .native-mobile-nav a,
+  .native-mobile-nav button {
+    min-width: 44px;
+    min-height: 48px;
+  }
+  .native-budget [data-testid='budget-table-header'] {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .native-budget [data-testid='budget-table-header'] button {
+    min-height: 44px;
+  }
+}
+
+.native-mobile-header button {
+  min-width: 44px;
+  min-height: 44px;
+}

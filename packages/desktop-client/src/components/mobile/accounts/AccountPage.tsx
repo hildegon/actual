@@ -60,8 +60,15 @@ export function AccountPage() {
 
   return (
     <Page
+      className="warm-palette"
       header={
         <MobilePageHeader
+          className="warm-palette"
+          style={{
+            backgroundColor: theme.tableBackground,
+            borderBottom: `1px solid ${theme.tableBorder}`,
+            '& *': { color: theme.tableText },
+          }}
           title={
             account ? (
               <AccountHeader account={account} />

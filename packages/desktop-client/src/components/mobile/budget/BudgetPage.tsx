@@ -10,7 +10,6 @@ import { GridList, GridListItem } from 'react-aria-components';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { Button } from '@actual-app/components/button';
-import { Card } from '@actual-app/components/card';
 import { AnimatedLoading } from '@actual-app/components/icons/AnimatedLoading';
 import { SvgLogo } from '@actual-app/components/icons/logo';
 import {
@@ -555,6 +554,7 @@ export function BudgetPage() {
 
   return (
     <Page
+      className="native-budget"
       padding={0}
       header={
         <MobilePageHeader
@@ -654,9 +654,10 @@ function Banners({ month, onBudgetAction }) {
 
 function Banner({ type = 'info', children }) {
   return (
-    <Card
+    <View
       style={{
-        height: 50,
+        minHeight: 56,
+        borderBottom: `1px solid ${theme.tableBorder}`,
         marginTop: 10,
         marginBottom: 10,
         padding: 10,
@@ -670,7 +671,7 @@ function Banner({ type = 'info', children }) {
       }}
     >
       {children}
-    </Card>
+    </View>
   );
 }
 

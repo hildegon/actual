@@ -10,7 +10,6 @@ import {
 } from '@actual-app/components/icons/v2';
 import { Menu } from '@actual-app/components/menu';
 import { Popover } from '@actual-app/components/popover';
-import { styles } from '@actual-app/components/styles';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
 
@@ -66,13 +65,13 @@ export const BudgetTotals = memo(function BudgetTotals({
         backgroundColor: theme.budgetCurrentMonth, //use budget colors, not generic table colors
         flexDirection: 'row',
         flexShrink: 0,
-        boxShadow: styles.cardShadow,
+        paddingBlock: 8,
         marginLeft: 5,
         marginRight: 5 + getScrollbarWidth(),
-        borderRadius: '4px 4px 0 0',
+        borderRadius: 0,
         borderBottom: '1px solid ' + theme.tableBorder,
         '& .hover-visible': {
-          opacity: 0,
+          opacity: 1,
           transition: 'opacity .25s',
         },
         '&:hover .hover-visible': {
@@ -101,7 +100,9 @@ export const BudgetTotals = memo(function BudgetTotals({
           className="hover-visible"
           style={{
             color: 'currentColor',
-            padding: 3,
+            padding: 8,
+            minWidth: 36,
+            minHeight: 36,
             marginRight: 10,
           }}
         >

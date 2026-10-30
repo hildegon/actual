@@ -371,6 +371,8 @@ export default defineConfig(async ({ mode, command }) => {
               navigateFallback: '/index.html',
               maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10MB
               navigateFallbackDenylist: [
+                /^\/auth(\/.*)?$/,
+                /^\/(hogar|evolucion|deudas|inversiones|conjuntos|planificacion|imagin-import|revolut-import)(\/.*)?$/,
                 /^\/account\/.*$/,
                 /^\/admin\/.*$/,
                 /^\/secret\/.*$/,

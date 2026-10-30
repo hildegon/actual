@@ -34,10 +34,11 @@ import { envelopeBudget, trackingBudget } from '#spreadsheet/bindings';
 import { ExpenseGroupList } from './ExpenseGroupList';
 import { IncomeGroup } from './IncomeGroup';
 
-export const ROW_HEIGHT = 50;
+export const ROW_HEIGHT = 64;
 
 export const PILL_STYLE: CSSProperties = {
-  borderRadius: 16,
+  borderRadius: 6,
+  minHeight: 44,
   color: theme.pillText,
   backgroundColor: theme.pillBackgroundLight,
 };
@@ -86,7 +87,7 @@ function ToBudget({ toBudget, onPress, show3Columns }: ToBudgetProps) {
             <AutoTextSize
               as={Label}
               minFontSizePx={6}
-              maxFontSizePx={12}
+              maxFontSizePx={14}
               mode="oneline"
               title={amount < 0 ? t('Overbudgeted') : t('To Budget')}
               style={{
@@ -105,11 +106,11 @@ function ToBudget({ toBudget, onPress, show3Columns }: ToBudgetProps) {
                     key={value}
                     as={Text}
                     minFontSizePx={6}
-                    maxFontSizePx={12}
+                    maxFontSizePx={14}
                     mode="oneline"
                     style={{
                       ...styles.tnum,
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: '700',
                       color:
                         amount < 0
@@ -173,13 +174,13 @@ function Saved({ projected, onPress, show3Columns }: SavedProps) {
               <AutoTextSize
                 as={Label}
                 minFontSizePx={6}
-                maxFontSizePx={12}
+                maxFontSizePx={14}
                 mode="oneline"
                 title={t('Projected savings')}
                 style={{
                   color: theme.formInputText,
                   textAlign: 'left',
-                  fontSize: 12,
+                  fontSize: 14,
                 }}
               />
             </View>
@@ -204,12 +205,12 @@ function Saved({ projected, onPress, show3Columns }: SavedProps) {
                     key={value}
                     as={Text}
                     minFontSizePx={6}
-                    maxFontSizePx={12}
+                    maxFontSizePx={14}
                     mode="oneline"
                     style={{
                       ...styles.tnum,
                       textAlign: 'left',
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: '700',
                       color: projected
                         ? theme.warningText
@@ -433,7 +434,7 @@ function BudgetTableHeader({
     ...styles.tnum,
     color: theme.budgetNumberNeutral,
     textAlign: 'right',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '500',
   };
 
@@ -519,7 +520,7 @@ function BudgetTableHeader({
                       <AutoTextSize
                         as={Label}
                         minFontSizePx={8}
-                        maxFontSizePx={12}
+                        maxFontSizePx={14}
                         mode="multiline"
                         title={t('Budgeted')}
                         style={{ color: theme.formInputText, paddingRight: 4 }}
@@ -532,7 +533,7 @@ function BudgetTableHeader({
                         key={value}
                         as={Text}
                         minFontSizePx={6}
-                        maxFontSizePx={12}
+                        maxFontSizePx={14}
                         mode="oneline"
                         style={{
                           ...amountStyle,
@@ -587,7 +588,7 @@ function BudgetTableHeader({
                       <AutoTextSize
                         as={Label}
                         minFontSizePx={6}
-                        maxFontSizePx={12}
+                        maxFontSizePx={14}
                         mode="oneline"
                         title={t('Spent')}
                         style={{ color: theme.formInputText, paddingRight: 4 }}
@@ -600,7 +601,7 @@ function BudgetTableHeader({
                         key={value}
                         as={Text}
                         minFontSizePx={6}
-                        maxFontSizePx={12}
+                        maxFontSizePx={14}
                         mode="oneline"
                         style={{
                           ...amountStyle,
@@ -631,7 +632,7 @@ function BudgetTableHeader({
                   <AutoTextSize
                     as={Label}
                     minFontSizePx={6}
-                    maxFontSizePx={12}
+                    maxFontSizePx={14}
                     mode="oneline"
                     title={t('Balance')}
                     style={{ color: theme.formInputText }}
@@ -643,7 +644,7 @@ function BudgetTableHeader({
                       key={value}
                       as={Text}
                       minFontSizePx={6}
-                      maxFontSizePx={12}
+                      maxFontSizePx={14}
                       mode="oneline"
                       style={amountStyle}
                     >

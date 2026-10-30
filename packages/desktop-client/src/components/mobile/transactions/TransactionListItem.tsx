@@ -42,7 +42,7 @@ import { useSelector } from '#redux';
 
 import { lookupName, Status } from './TransactionEdit';
 
-export const ROW_HEIGHT = 60;
+export const ROW_HEIGHT = 112;
 
 const getTextStyle = ({
   isPreview,
@@ -50,7 +50,7 @@ const getTextStyle = ({
   isPreview: boolean;
 }): CSSProperties => ({
   ...styles.text,
-  fontSize: 14,
+  fontSize: 16,
   ...(isPreview
     ? {
         fontStyle: 'italic',
@@ -157,6 +157,7 @@ export function TransactionListItem({
 
   return (
     <View
+      data-testid="mobile-transaction-row"
       style={{
         flexDirection: 'row',
         alignItems: 'stretch',
@@ -165,7 +166,7 @@ export function TransactionListItem({
         overflow: 'hidden',
         ...(itemProps.isSelected
           ? {
-              borderWidth: '0 0 0 4px',
+              borderWidth: '0 0 1px 0',
               borderColor: theme.mobileTransactionSelected,
               borderStyle: 'solid',
             }
@@ -211,7 +212,7 @@ export function TransactionListItem({
               padding: isReconciling ? '0 0 0 4px' : '0 4px',
             }}
           >
-            <View style={{ flex: 1 }}>
+            <View style={{ flex: 1, minWidth: 0 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <PayeeIcons
                   transaction={transaction}
@@ -220,7 +221,7 @@ export function TransactionListItem({
                 <TextOneLine
                   style={{
                     ...textStyle,
-                    fontWeight: isAdded ? '600' : '400',
+                    fontWeight: isAdded ? '700' : '600',
                     ...(!displayPayee && !isPreview
                       ? {
                           color: theme.pageTextLight,
@@ -275,7 +276,7 @@ export function TransactionListItem({
                   )}
                   <TextOneLine
                     style={{
-                      fontSize: 11,
+                      fontSize: 14,
                       marginTop: 1,
                       fontWeight: '400',
                       color: prettyCategory
@@ -292,10 +293,27 @@ export function TransactionListItem({
                   </TextOneLine>
                 </View>
               )}
+              {!isPreview && (
+                <TextOneLine
+                  style={{
+                    fontSize: 13,
+                    color: theme.pageTextLight,
+                    textAlign: 'left',
+                    marginTop: 4,
+                  }}
+                >
+                  {account?.name} ·{' '}
+                  {isReconciled
+                    ? t('Reconciled')
+                    : isCleared
+                      ? t('Cleared')
+                      : t('Uncleared')}
+                </TextOneLine>
+              )}
               {displayedNotes && (
                 <TextOneLine
                   style={{
-                    fontSize: 11,
+                    fontSize: 13,
                     marginTop: 4,
                     fontWeight: '400',
                     color: theme.tableText,
@@ -307,12 +325,19 @@ export function TransactionListItem({
                 </TextOneLine>
               )}
             </View>
-            <View style={{ justifyContent: 'center', alignItems: 'flex-end' }}>
+            <View
+              style={{
+                justifyContent: 'center',
+                alignItems: 'flex-end',
+                flexShrink: 0,
+                paddingLeft: 12,
+              }}
+            >
               <Text
                 style={{
                   ...styles.tnum,
                   ...makeAmountFullStyle(amount, {
-                    positiveColor: theme.tableText,
+                    positiveColor: theme.numberPositive,
                     negativeColor: theme.tableText,
                     zeroColor: theme.numberNeutral,
                   }),
@@ -324,7 +349,7 @@ export function TransactionListItem({
               {showRunningBalance && runningBalance !== undefined && (
                 <Text
                   style={{
-                    fontSize: 11,
+                    fontSize: 14,
                     fontWeight: '400',
                     ...styles.tnum,
                     ...makeAmountFullStyle(runningBalance, {
@@ -341,12 +366,44 @@ export function TransactionListItem({
           </View>
         </Button>
       </PressResponder>
+      {!isReconciling && !isPreview && (
+        <Button
+          variant="bare"
+          aria-label={`${t('Select transaction')}: ${displayPayee || t('(No payee)')}`}
+          aria-pressed={itemProps.isSelected}
+          style={{
+            width: 44,
+            height: 44,
+            flexShrink: 0,
+            alignSelf: 'center',
+            marginRight: 4,
+          }}
+          onPress={() => onLongPress(transaction)}
+        >
+          {itemProps.isSelected ? (
+            <SvgCheckCircle1
+              width={20}
+              height={20}
+              style={{ color: theme.numberPositive }}
+            />
+          ) : (
+            <View
+              style={{
+                width: 18,
+                height: 18,
+                border: `1px solid ${theme.pageTextLight}`,
+                borderRadius: '50%',
+              }}
+            />
+          )}
+        </Button>
+      )}
       {isReconciling &&
         !isPreview &&
         (isChild ? (
           <View
             style={{
-              width: 32,
+              width: 44,
               flexShrink: 0,
               justifyContent: 'center',
               alignItems: 'center',
@@ -368,7 +425,7 @@ export function TransactionListItem({
                   : t('Clear transaction')
             }
             style={{
-              width: 32,
+              width: 44,
               height: '100%',
               flexShrink: 0,
               borderRadius: 0,

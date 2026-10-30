@@ -217,9 +217,10 @@ export function TransactionList({
                     backgroundColor: theme.pageBackground,
                     color: theme.tableHeaderText,
                     display: 'flex',
-                    justifyContent: 'center',
-                    paddingBottom: 4,
-                    paddingTop: 4,
+                    justifyContent: 'flex-start',
+                    padding: '8px 14px',
+                    fontSize: 14,
+                    fontWeight: 600,
                     position: 'sticky',
                     top: '0',
                     width: '100%',
@@ -234,7 +235,10 @@ export function TransactionList({
                   )}
                 >
                   {transaction => (
-                    <ListBoxItem textValue={transaction.id} value={transaction}>
+                    <ListBoxItem
+                      textValue={`${transaction.date} ${integerToCurrency(transaction.amount)}`}
+                      value={transaction}
+                    >
                       {itemProps => (
                         <TransactionListItem
                           {...itemProps}

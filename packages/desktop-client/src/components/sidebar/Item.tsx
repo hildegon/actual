@@ -63,8 +63,9 @@ export function Item({
       <ItemContent
         style={{
           ...styles.mediumText,
-          paddingTop: 9,
-          paddingBottom: 9,
+          minHeight: 44,
+          paddingTop: 12,
+          paddingBottom: 12,
           paddingLeft: 19 + indent,
           paddingRight: 10,
           textDecoration: 'none',
@@ -74,8 +75,8 @@ export function Item({
         }}
         forceActive={forceActive}
         activeStyle={{
-          borderLeft: '4px solid ' + theme.sidebarItemTextSelected,
-          paddingLeft: 19 + indent - 4,
+          backgroundColor: theme.sidebarItemBackgroundHover,
+          fontWeight: 600,
           color: theme.sidebarItemTextSelected,
         }}
         to={to}

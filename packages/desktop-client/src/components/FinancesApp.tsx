@@ -195,7 +195,7 @@ export function FinancesApp() {
 
   return (
     <TourProvider>
-      <View style={{ height: '100%' }}>
+      <View data-native-finances style={{ height: '100%' }}>
         <RouterBehaviors />
         <GlobalKeys />
         <CommandBar />

@@ -25,9 +25,10 @@ export function FieldLabel({ title, flush, style }: FieldLabelProps) {
   return (
     <Text
       style={{
-        marginBottom: 5,
+        marginBottom: 8,
         marginTop: flush ? 0 : 25,
         fontSize: 14,
+        fontWeight: 600,
         color: theme.tableRowHeaderText,
         padding: `0 ${styles.mobileEditingPadding}px`,
         userSelect: 'none',
@@ -44,6 +45,8 @@ const valueStyle = {
   borderColor: theme.formInputBorder,
   marginLeft: 8,
   marginRight: 8,
+  minHeight: 48,
+  borderRadius: 6,
   height: styles.mobileMinHeight,
 };
 

@@ -271,7 +271,14 @@ export function AccountHeader({
 
   return (
     <>
-      <View style={{ ...styles.pageContent, paddingBottom: 10, flexShrink: 0 }}>
+      <View
+        style={{
+          ...styles.pageContent,
+          paddingBottom: 16,
+          flexShrink: 0,
+          borderBottom: `1px solid ${theme.tableBorder}`,
+        }}
+      >
         <View
           style={{
             flexDirection: 'column',
@@ -329,7 +336,7 @@ export function AccountHeader({
             }}
           />
         </View>
-        <SpaceBetween gap={10} style={{ marginTop: 12 }}>
+        <SpaceBetween gap={12} style={{ marginTop: 20 }}>
           {canSync && (
             <Button
               variant="bare"

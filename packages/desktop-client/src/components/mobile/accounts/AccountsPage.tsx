@@ -41,7 +41,7 @@ import { useDispatch, useSelector } from '#redux';
 import type { Binding, SheetFields } from '#spreadsheet';
 import * as bindings from '#spreadsheet/bindings';
 
-const ROW_HEIGHT = 60;
+const ROW_HEIGHT = 72;
 
 // Virtual account id for the all-accounts transaction list (/accounts/all)
 export const ALL_ACCOUNTS_ID = 'all';
@@ -77,7 +77,8 @@ function AccountHeader<SheetFieldName extends SheetFields<'account'>>({
         height: ROW_HEIGHT,
         width: '100%',
         padding: '0 18px',
-        color: theme.pageTextLight,
+        color: theme.pageText,
+        fontWeight: 600,
         ...style,
       }}
       // to match the feel of the other account buttons
@@ -171,6 +172,7 @@ function AccountListItem({
             border: 'none',
             borderRadius: 0,
             paddingLeft: 8,
+            paddingRight: 12,
           }}
           data-testid="account-list-item"
           onPress={() => onSelect(account)}
@@ -260,7 +262,8 @@ function EmptyMessage({ onAddAccount }: { onAddAccount: () => void }) {
         style={{
           ...styles.text,
           textAlign: 'center',
-          color: theme.pageTextLight,
+          color: theme.pageText,
+          fontWeight: 600,
           lineHeight: 1.5,
           maxWidth: 340,
         }}
@@ -518,9 +521,9 @@ const AccountList = forwardRef<HTMLDivElement, AccountListProps>(
         style={{
           display: 'flex',
           flexDirection: 'column',
-          margin: '0 8px',
-          border: `1px solid ${theme.tableBorder}`,
-          borderRadius: 8,
+          margin: '0 16px 24px',
+          borderTop: `1px solid ${theme.tableBorder}`,
+          borderRadius: 0,
           overflow: 'hidden',
         }}
       >

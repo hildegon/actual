@@ -38,10 +38,11 @@ function DetailedBalance({
   return (
     <Text
       style={{
-        borderRadius: 4,
-        padding: '4px 6px',
+        padding: '8px 0',
+        borderBottom: `1px solid ${theme.tableBorder}`,
+        fontSize: 14,
         color: theme.pillText,
-        backgroundColor: theme.pillBackground,
+        backgroundColor: 'transparent',
       }}
     >
       {name}{' '}

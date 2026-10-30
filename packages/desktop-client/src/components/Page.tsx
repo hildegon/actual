@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useResponsive } from '@actual-app/components/hooks/useResponsive';
@@ -7,6 +7,8 @@ import { styles } from '@actual-app/components/styles';
 import { Text } from '@actual-app/components/text';
 import { theme } from '@actual-app/components/theme';
 import { View } from '@actual-app/components/view';
+
+import './warm-palette.css';
 
 const HEADER_HEIGHT = 50;
 
@@ -40,13 +42,15 @@ export function PageHeader({ title, style }: PageHeaderProps) {
 }
 
 type MobilePageHeaderProps = {
+  className?: string;
   title: ReactNode;
-  style?: CSSProperties;
+  style?: ComponentProps<typeof View>['style'];
   leftContent?: ReactNode;
   rightContent?: ReactNode;
 };
 
 export function MobilePageHeader({
+  className,
   title,
   style,
   leftContent,
@@ -54,11 +58,13 @@ export function MobilePageHeader({
 }: MobilePageHeaderProps) {
   return (
     <View
+      className={['native-mobile-header', className].filter(Boolean).join(' ')}
       style={{
         alignItems: 'center',
         flexDirection: 'row',
         flexShrink: 0,
-        height: HEADER_HEIGHT,
+        height: `calc(${HEADER_HEIGHT}px + env(safe-area-inset-top))`,
+        paddingTop: 'env(safe-area-inset-top)',
         backgroundColor: theme.mobileHeaderBackground,
         '& *': {
           color: theme.mobileHeaderText,
@@ -153,6 +159,7 @@ export function MobilePageHeaderSlot({ style }: MobilePageHeaderSlotProps) {
 }
 
 type PageProps = {
+  className?: string;
   header: ReactNode;
   style?: CSSProperties;
   padding?: number;
@@ -160,7 +167,14 @@ type PageProps = {
   footer?: ReactNode;
 };
 
-export function Page({ header, style, padding, children, footer }: PageProps) {
+export function Page({
+  className,
+  header,
+  style,
+  padding,
+  children,
+  footer,
+}: PageProps) {
   const { isNarrowWidth } = useResponsive();
   const mobileHeaderSlot = useContext(MobilePageHeaderSlotContext);
   const childrenPadding = padding != null ? padding : isNarrowWidth ? 10 : 20;
@@ -183,6 +197,9 @@ export function Page({ header, style, padding, children, footer }: PageProps) {
         flex: 1,
         overflowY: isNarrowWidth ? 'auto' : undefined,
         padding: `0 ${childrenPadding}px`,
+        paddingBottom: isNarrowWidth
+          ? 'env(safe-area-inset-bottom)'
+          : undefined,
       }}
     >
       {children}
@@ -192,6 +209,7 @@ export function Page({ header, style, padding, children, footer }: PageProps) {
   if (isNarrowWidth) {
     return (
       <View
+        className={className}
         style={{
           flex: 1,
           backgroundColor: theme.mobilePageBackground,
@@ -209,6 +227,7 @@ export function Page({ header, style, padding, children, footer }: PageProps) {
 
   return (
     <View
+      className={className}
       style={{
         ...styles.page,
         flex: 1,
