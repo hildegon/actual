@@ -85,6 +85,13 @@ export function BalanceCell({
           style={{
             ...PILL_STYLE,
             maxWidth: columnWidth,
+            // Soft semantic tint: green when funded, red when overspent.
+            backgroundColor:
+              typeof value === 'number' && value < 0
+                ? `color-mix(in srgb, ${theme.numberNegative} 13%, transparent)`
+                : typeof value === 'number' && value > 0
+                  ? `color-mix(in srgb, ${theme.numberPositive} 12%, transparent)`
+                  : 'transparent',
           }}
           onPress={onPress}
           aria-label={ariaLabel}
@@ -103,6 +110,10 @@ export function BalanceCell({
                   maxWidth: columnWidth,
                   textAlign: 'right',
                   fontSize: 12,
+                  fontWeight: 600,
+                  ...(typeof value === 'number' && value > 0
+                    ? { color: theme.numberPositive }
+                    : {}),
                 }),
               )}
             >
