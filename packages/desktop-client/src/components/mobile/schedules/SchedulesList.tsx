@@ -99,7 +99,12 @@ export function SchedulesList({
           aria-busy={isLoading || undefined}
           items={listItems}
           style={{
-            paddingBottom: MOBILE_NAV_HEIGHT,
+            marginInline: 12,
+            marginBottom: MOBILE_NAV_HEIGHT,
+            borderRadius: 18,
+            overflow: 'hidden',
+            boxShadow:
+              '0 0 0 0.5px rgba(60, 50, 40, 0.1), 0 1px 3px rgba(60, 50, 40, 0.06)',
           }}
         >
           {item =>

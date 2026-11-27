@@ -46,7 +46,7 @@ const valueStyle = {
   marginLeft: 8,
   marginRight: 8,
   minHeight: 48,
-  borderRadius: 6,
+  borderRadius: 12,
   height: styles.mobileMinHeight,
 };
 

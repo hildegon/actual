@@ -23,12 +23,13 @@ export const Setting = ({ primaryAction, style, children }: SettingProps) => {
     <View
       className={css([
         {
-          backgroundColor: theme.pillBackground,
+          backgroundColor: theme.cardBackground,
           alignSelf: 'flex-start',
           alignItems: 'flex-start',
-          padding: 15,
-          borderRadius: 4,
-          border: '1px solid ' + theme.pillBorderDark,
+          padding: 18,
+          borderRadius: 18,
+          border: 'none',
+          boxShadow: '0 0 0 0.5px rgba(60, 50, 40, 0.1), 0 1px 3px rgba(60, 50, 40, 0.06)',
           width: '100%',
         },
         style,

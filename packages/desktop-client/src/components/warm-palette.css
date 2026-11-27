@@ -81,3 +81,9 @@ textarea {
 .native-nav-scroller > a[aria-current='page']::after { content: none; }
 .native-nav-scroller { scroll-padding-inline: 1rem; }
 @media (prefers-color-scheme: dark) { .native-mobile-nav { box-shadow: 0 0 0 0.5px rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.5) !important; } }
+
+/* Mobile list pages (Payees, Schedules): soft separators, roomier rows, no hard edges */
+@media (max-width: 768px) {
+  [aria-label='Payees'] [role='row'], [aria-label='Schedules'] [role='row'] { border-bottom: 0.5px solid var(--color-tableBorder) !important; }
+  .native-mobile-header { box-shadow: 0 0.5px 0 var(--color-tableBorder); }
+}

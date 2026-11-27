@@ -70,11 +70,11 @@ export function ReportCard({
       ref={ref}
       style={{
         backgroundColor: theme.tableBackground,
-        borderBottomLeftRadius: 2,
-        borderBottomRightRadius: 2,
+        borderRadius: 18,
+        overflow: 'hidden',
         width: '100%',
         height: '100%',
-        boxShadow: '0 2px 6px rgba(0, 0, 0, .15)',
+        boxShadow: '0 0 0 0.5px rgba(60, 50, 40, 0.1), 0 1px 3px rgba(60, 50, 40, 0.06)',
         transition: 'box-shadow .25s',
         ...(isEditing
           ? {
@@ -91,7 +91,7 @@ export function ReportCard({
               },
             }),
         ':hover': {
-          ...(to ? { boxShadow: '0 4px 6px rgba(0, 0, 0, .15)' } : null),
+          ...(to ? { boxShadow: '0 0 0 0.5px rgba(60, 50, 40, 0.14), 0 6px 16px rgba(60, 50, 40, 0.12)' } : null),
           ...(isEditing ? { cursor: 'move', filter: 'grayscale(0)' } : null),
         },
         ...(to ? null : containerProps),

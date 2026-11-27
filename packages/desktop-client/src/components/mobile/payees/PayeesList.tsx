@@ -79,8 +79,12 @@ export function PayeesList({
           items={payees}
           style={{
             flex: 1,
-            paddingBottom: MOBILE_NAV_HEIGHT,
+            marginInline: 12,
+            marginBottom: MOBILE_NAV_HEIGHT,
+            borderRadius: 18,
             overflow: 'auto',
+            boxShadow:
+              '0 0 0 0.5px rgba(60, 50, 40, 0.1), 0 1px 3px rgba(60, 50, 40, 0.06)',
           }}
           dependencies={[ruleCounts, isRuleCountsLoading]}
         >
