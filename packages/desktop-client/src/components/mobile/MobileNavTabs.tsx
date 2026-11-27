@@ -24,7 +24,7 @@ import { theme } from '@actual-app/components/theme';
 import { useIsTestEnv } from '#hooks/useIsTestEnv';
 import { useSyncServerStatus } from '#hooks/useSyncServerStatus';
 
-export const MOBILE_NAV_HEIGHT = 76;
+export const MOBILE_NAV_HEIGHT = 96;
 
 type NavTabIconProps = {
   width: number;
@@ -77,14 +77,19 @@ export function MobileNavTabs() {
       style={{
         display: isNarrowWidth ? 'block' : 'none',
         position: 'fixed',
-        bottom: 0,
-        width: '100%',
+        bottom: 'max(10px, env(safe-area-inset-bottom))',
+        left: 12,
+        right: 12,
         zIndex: 100,
         color: theme.mobileNavItem,
-        backgroundColor: theme.mobileNavBackground,
-        borderTop: `1px solid ${theme.menuBorder}`,
-        padding:
-          '4px max(4px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left))',
+        // Frosted-glass floating bar
+        backgroundColor: `color-mix(in srgb, ${theme.mobileNavBackground} 78%, transparent)`,
+        WebkitBackdropFilter: 'saturate(180%) blur(22px)',
+        backdropFilter: 'saturate(180%) blur(22px)',
+        borderRadius: 26,
+        boxShadow:
+          '0 0 0 0.5px rgba(60, 50, 40, 0.14), 0 8px 24px rgba(60, 50, 40, 0.16)',
+        padding: 4,
       }}
     >
       <div

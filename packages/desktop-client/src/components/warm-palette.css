@@ -75,3 +75,9 @@ textarea {
   content: ''; position: absolute; inset: auto 20% 0; border-block-end: 3px solid currentColor; border-radius: 2px;
 }
 .native-nav-scroller > a { position: relative; }
+
+.native-nav-scroller > a { border-radius: 20px; min-height: 56px !important; }
+.native-nav-scroller > a[aria-current='page'] { background: color-mix(in srgb, currentColor 12%, transparent) !important; }
+.native-nav-scroller > a[aria-current='page']::after { content: none; }
+.native-nav-scroller { scroll-padding-inline: 1rem; }
+@media (prefers-color-scheme: dark) { .native-mobile-nav { box-shadow: 0 0 0 0.5px rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.5) !important; } }

@@ -155,7 +155,7 @@ function AccountListItem({
     <ListBoxItem
       textValue={account.name}
       className={css({
-        borderBottom: `1px solid ${theme.tableBorder}`,
+        borderBottom: `0.5px solid ${theme.tableBorder}`,
         '&:last-child': {
           borderBottom: 'none',
         },
@@ -521,10 +521,11 @@ const AccountList = forwardRef<HTMLDivElement, AccountListProps>(
         style={{
           display: 'flex',
           flexDirection: 'column',
-          margin: '0 16px 24px',
-          borderTop: `1px solid ${theme.tableBorder}`,
-          borderRadius: 0,
+          margin: '0 12px 24px',
+          borderRadius: 18,
           overflow: 'hidden',
+          boxShadow:
+            '0 0 0 0.5px rgba(60, 50, 40, 0.1), 0 1px 3px rgba(60, 50, 40, 0.06)',
         }}
       >
         {account => (

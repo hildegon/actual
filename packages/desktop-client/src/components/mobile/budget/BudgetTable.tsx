@@ -459,13 +459,12 @@ function BudgetTableHeader({
         justifyContent: 'space-between',
         alignItems: 'center',
         flexShrink: 0,
-        padding: '10px 15px',
-        paddingLeft: 10,
-        backgroundColor: monthUtils.isCurrentMonth(month)
-          ? theme.budgetHeaderCurrentMonth
-          : theme.budgetHeaderOtherMonth,
-        borderBottomWidth: 1,
-        borderColor: theme.tableBorder,
+        padding: '12px 8px 12px 12px',
+        margin: '4px 12px 6px',
+        borderRadius: 18,
+        backgroundColor: theme.cardBackground,
+        boxShadow:
+          '0 0 0 0.5px rgba(60, 50, 40, 0.1), 0 1px 3px rgba(60, 50, 40, 0.06)',
       }}
     >
       <View

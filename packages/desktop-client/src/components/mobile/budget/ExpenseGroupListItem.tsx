@@ -140,13 +140,13 @@ export function ExpenseGroupHeader({
       onClick={() => onToggleCollapse(categoryGroup.id)}
       style={{
         cursor: 'pointer',
-        height: ROW_HEIGHT,
-        borderBottomWidth: 1,
+        height: ROW_HEIGHT - 8,
+        borderBottomWidth: 0.5,
         borderColor: theme.tableBorder,
         flexDirection: 'row',
         alignItems: 'center',
-        paddingLeft: 5,
-        paddingRight: 5,
+        paddingLeft: 12,
+        paddingRight: 8,
         opacity: isHidden ? 0.5 : undefined,
         backgroundColor: monthUtils.isCurrentMonth(month)
           ? theme.budgetHeaderCurrentMonth

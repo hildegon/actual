@@ -14,18 +14,19 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         style={{
           marginTop: 15,
-          marginLeft: 5,
-          marginRight: 5,
-          borderRadius: 6,
+          marginLeft: 12,
+          marginRight: 12,
+          borderRadius: 18,
           backgroundColor: theme.cardBackground,
           borderColor: theme.cardBorder,
-          boxShadow: '0 1px 2px #9594A8',
+          boxShadow:
+            '0 0 0 0.5px rgba(60, 50, 40, 0.1), 0 1px 3px rgba(60, 50, 40, 0.06)',
           ...props.style,
         }}
       >
         <View
           style={{
-            borderRadius: 6,
+            borderRadius: 18,
             overflow: 'hidden',
           }}
         >

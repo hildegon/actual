@@ -657,10 +657,12 @@ function Banner({ type = 'info', children }) {
     <View
       style={{
         minHeight: 56,
-        borderBottom: `1px solid ${theme.tableBorder}`,
-        marginTop: 10,
-        marginBottom: 10,
-        padding: 10,
+        marginTop: 6,
+        marginBottom: 6,
+        marginLeft: 12,
+        marginRight: 12,
+        borderRadius: 16,
+        padding: 12,
         justifyContent: 'center',
         backgroundColor:
           type === 'critical'
@@ -993,7 +995,8 @@ function MonthSelector({
   const arrowButtonStyle = {
     padding: 10,
     margin: 2,
-  };
+    borderRadius: 999,
+  } as const;
 
   return (
     <View
@@ -1017,15 +1020,16 @@ function MonthSelector({
         variant="bare"
         style={{
           textAlign: 'center',
-          fontSize: 16,
-          fontWeight: 500,
+          fontSize: 18,
+          fontWeight: 700,
+          letterSpacing: '-0.02em',
         }}
         onPress={() => {
           onOpenMonthMenu?.(month);
         }}
         data-month={month}
       >
-        <Text style={styles.underlinedText}>
+        <Text>
           {monthUtils.format(month, "MMMM ''yy", locale)}
         </Text>
       </Button>
