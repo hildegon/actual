@@ -32,29 +32,13 @@ type NavTabIconProps = {
   style?: CSSProperties;
 };
 
-// Personal finance apps served beside Actual (full-page links, not SPA routes).
+// Personal finance apps embedded in the shell (see AppFrame) so this bar stays visible.
 const APP_LINKS = [
-  { name: 'Hogar', href: '/hogar/', Icon: SvgHome },
-  { name: 'Evolución', href: '/evolucion/', Icon: SvgChartArea },
-  { name: 'Inversiones', href: '/inversiones/', Icon: SvgChartBar },
-  { name: 'Deudas', href: '/deudas/', Icon: SvgCreditCard },
+  { name: 'Hogar', path: '/apps/hogar', Icon: SvgHome },
+  { name: 'Evolución', path: '/apps/evolucion', Icon: SvgChartArea },
+  { name: 'Inversiones', path: '/apps/inversiones', Icon: SvgChartBar },
+  { name: 'Deudas', path: '/apps/deudas', Icon: SvgCreditCard },
 ];
-
-const ITEM_STYLE: CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  flexDirection: 'column',
-  gap: 4,
-  padding: '8px 4px',
-  minHeight: 60,
-  fontSize: 12,
-  fontWeight: 500,
-  color: theme.mobileNavItem,
-  textDecoration: 'none',
-  touchAction: 'manipulation',
-  textAlign: 'center',
-};
 
 export function MobileNavTabs() {
   const { t } = useTranslation();
@@ -112,16 +96,8 @@ export function MobileNavTabs() {
         {primary.map(tab => (
           <NavTab key={tab.path} {...tab} compact onClick={() => {}} />
         ))}
-        {APP_LINKS.map(({ name, href, Icon }) => (
-          <a
-            key={href}
-            href={href}
-            className="native-nav-item"
-            style={ITEM_STYLE}
-          >
-            <Icon width={22} height={22} />
-            {name}
-          </a>
+        {APP_LINKS.map(tab => (
+          <NavTab key={tab.path} {...tab} compact onClick={() => {}} />
         ))}
         {secondary.map(tab => (
           <NavTab key={tab.path} {...tab} compact onClick={() => {}} />
