@@ -42,3 +42,8 @@ textarea {
   min-width: 44px;
   min-height: 44px;
 }
+
+/* Native app links replace the legacy injected mobile entries. */
+@media (max-width: 768px) {
+  #actual-hogar-nav-mobile, #actual-evolucion-nav-mobile, #actual-inversiones-nav-mobile, #actual-deudas-nav-mobile { display: none !important; }
+}

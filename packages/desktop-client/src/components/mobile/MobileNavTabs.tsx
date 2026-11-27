@@ -8,7 +8,10 @@ import { useResponsive } from '@actual-app/components/hooks/useResponsive';
 import {
   SvgAdd,
   SvgCog,
+  SvgChartArea,
+  SvgChartBar,
   SvgCreditCard,
+  SvgHome,
   SvgPiggyBank,
   SvgReports,
   SvgStoreFront,
@@ -29,6 +32,14 @@ type NavTabIconProps = {
   height: number;
   style?: CSSProperties;
 };
+
+// Personal finance apps served beside Actual (full-page links, not SPA routes).
+const APP_LINKS = [
+  { name: 'Hogar', href: '/hogar/', Icon: SvgHome },
+  { name: 'Evolución', href: '/evolucion/', Icon: SvgChartArea },
+  { name: 'Inversiones', href: '/inversiones/', Icon: SvgChartBar },
+  { name: 'Deudas', href: '/deudas/', Icon: SvgCreditCard },
+];
 
 export function MobileNavTabs() {
   const { t } = useTranslation();
@@ -80,6 +91,32 @@ export function MobileNavTabs() {
         hidden={!isOpen}
         style={{ maxHeight: '55dvh', overflowY: 'auto' }}
       >
+        {APP_LINKS.map(({ name, href, Icon }) => (
+          <a
+            key={href}
+            href={href}
+            className="native-app-link"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              padding: '12px 16px',
+              minHeight: 48,
+              fontSize: 15,
+              fontWeight: 500,
+              color: theme.mobileNavItem,
+              textDecoration: 'none',
+              touchAction: 'manipulation',
+            }}
+          >
+            <Icon width={22} height={22} />
+            {name}
+          </a>
+        ))}
+        <div
+          role="separator"
+          style={{ borderTop: `1px solid ${theme.menuBorder}`, margin: '4px 0' }}
+        />
         {secondary.map(tab => (
           <NavTab key={tab.path} {...tab} onClick={() => setOpen(false)} />
         ))}
