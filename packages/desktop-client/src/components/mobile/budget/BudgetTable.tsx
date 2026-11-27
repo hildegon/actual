@@ -36,11 +36,24 @@ import { IncomeGroup } from './IncomeGroup';
 
 export const ROW_HEIGHT = 64;
 
+// Spent / Balance read as plain figures; only the editable Budgeted cell is outlined.
 export const PILL_STYLE: CSSProperties = {
-  borderRadius: 6,
+  borderRadius: 10,
   minHeight: 44,
   color: theme.pillText,
-  backgroundColor: theme.pillBackgroundLight,
+  backgroundColor: 'transparent',
+  fontVariantNumeric: 'tabular-nums',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-end',
+  justifyContent: 'center',
+  paddingInline: 8,
+};
+
+export const EDITABLE_PILL_STYLE: CSSProperties = {
+  ...PILL_STYLE,
+  border: `1px solid ${theme.tableBorder}`,
+  backgroundColor: theme.tableBackground,
 };
 
 export function getColumnWidth({
