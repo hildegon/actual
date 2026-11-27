@@ -1,9 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ComponentType, CSSProperties } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 
-import { Button } from '@actual-app/components/button';
 import { useResponsive } from '@actual-app/components/hooks/useResponsive';
 import {
   SvgAdd,
@@ -41,12 +40,34 @@ const APP_LINKS = [
   { name: 'Deudas', href: '/deudas/', Icon: SvgCreditCard },
 ];
 
+const ITEM_STYLE: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexDirection: 'column',
+  gap: 4,
+  padding: '8px 4px',
+  minHeight: 60,
+  fontSize: 12,
+  fontWeight: 500,
+  color: theme.mobileNavItem,
+  textDecoration: 'none',
+  touchAction: 'manipulation',
+  textAlign: 'center',
+};
+
 export function MobileNavTabs() {
   const { t } = useTranslation();
   const { isNarrowWidth } = useResponsive();
   const status = useSyncServerStatus();
   const isTestEnv = useIsTestEnv();
-  const [isOpen, setOpen] = useState(false);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active tab visible when the route changes.
+  useEffect(() => {
+    const active = scrollerRef.current?.querySelector('[aria-current="page"]');
+    active?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
   const primary = [
     { name: t('Budget'), path: '/budget', Icon: SvgWallet },
     { name: t('Transaction'), path: '/transactions/new', Icon: SvgAdd },
@@ -69,10 +90,6 @@ export function MobileNavTabs() {
       role="navigation"
       className="native-mobile-nav"
       aria-label={t('Navigation')}
-      data-navbar-state={isOpen ? 'open' : 'default'}
-      onKeyDown={event => {
-        if (event.key === 'Escape') setOpen(false);
-      }}
       style={{
         display: isNarrowWidth ? 'block' : 'none',
         position: 'fixed',
@@ -87,64 +104,28 @@ export function MobileNavTabs() {
       }}
     >
       <div
-        id="native-secondary-navigation"
-        hidden={!isOpen}
-        style={{ maxHeight: '55dvh', overflowY: 'auto' }}
+        className="native-nav-scroller"
+        role="group"
+        aria-label={t('Sections')}
+        ref={scrollerRef}
       >
+        {primary.map(tab => (
+          <NavTab key={tab.path} {...tab} compact onClick={() => {}} />
+        ))}
         {APP_LINKS.map(({ name, href, Icon }) => (
           <a
             key={href}
             href={href}
-            className="native-app-link"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              padding: '12px 16px',
-              minHeight: 48,
-              fontSize: 15,
-              fontWeight: 500,
-              color: theme.mobileNavItem,
-              textDecoration: 'none',
-              touchAction: 'manipulation',
-            }}
+            className="native-nav-item"
+            style={ITEM_STYLE}
           >
             <Icon width={22} height={22} />
             {name}
           </a>
         ))}
-        <div
-          role="separator"
-          style={{ borderTop: `1px solid ${theme.menuBorder}`, margin: '4px 0' }}
-        />
         {secondary.map(tab => (
-          <NavTab key={tab.path} {...tab} onClick={() => setOpen(false)} />
+          <NavTab key={tab.path} {...tab} compact onClick={() => {}} />
         ))}
-      </div>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-        }}
-      >
-        {primary.map(tab => (
-          <NavTab
-            key={tab.path}
-            {...tab}
-            compact
-            onClick={() => setOpen(false)}
-          />
-        ))}
-        <Button
-          variant="bare"
-          aria-expanded={isOpen}
-          aria-controls="native-secondary-navigation"
-          onPress={() => setOpen(open => !open)}
-          style={{ minHeight: 60, flexDirection: 'column', gap: 4 }}
-        >
-          <SvgTuning width={22} height={22} />
-          <Trans>More</Trans>
-        </Button>
       </div>
     </nav>
   );

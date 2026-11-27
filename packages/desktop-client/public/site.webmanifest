@@ -82,8 +82,8 @@
       "sizes": "350x600"
     }
   ],
-  "theme_color": "#5c3dbb",
-  "background_color": "#5c3dbb",
+  "theme_color": "#f5f1e7",
+  "background_color": "#f5f1e7",
   "display": "standalone",
   "start_url": "./"
 }

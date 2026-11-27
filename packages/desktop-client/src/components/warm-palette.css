@@ -47,3 +47,31 @@ textarea {
 @media (max-width: 768px) {
   #actual-hogar-nav-mobile, #actual-evolucion-nav-mobile, #actual-inversiones-nav-mobile, #actual-deudas-nav-mobile { display: none !important; }
 }
+
+/* Bottom navigation: one horizontally scrollable row (guide: tabs → scrolling, snap proximity, edge fade). */
+@property --fade-start { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.native-nav-scroller {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2rem;
+  --fade-size: 2rem;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+  animation: nav-reveal-fade-start linear both, nav-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+}
+.native-nav-scroller::-webkit-scrollbar { display: none; }
+.native-nav-scroller > a { flex: 0 0 calc(100% / 4.5); min-width: 76px; scroll-snap-align: start; white-space: nowrap; }
+@keyframes nav-reveal-fade-start { to { --fade-start: var(--fade-size); } }
+@keyframes nav-hide-fade-end { from { --fade-end: var(--fade-size); } }
+.native-nav-scroller > a[aria-current='page']::after, .native-nav-scroller > a.active::after {
+  content: ''; position: absolute; inset: auto 20% 0; border-block-end: 3px solid currentColor; border-radius: 2px;
+}
+.native-nav-scroller > a { position: relative; }
